@@ -1,0 +1,315 @@
+{% extends "master/base.html" %} {% block body %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome | Modern Tech App</title>
+    <style>
+      /* BASE RESET */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Roboto, sans-serif;
+      }
+
+      body {
+        background: #fdfdfd;
+        overflow-x: hidden;
+        color: #333;
+      }
+
+      /* NAVBAR (Integrated) */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 8%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 800;
+        color: #302b63;
+        text-decoration: none;
+        letter-spacing: 1px;
+      }
+
+      .logo span {
+        color: #6e8efb;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 600;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #6e8efb;
+      }
+
+      .nav-btns .btn-signup {
+        text-decoration: none;
+        padding: 10px 25px;
+        background: linear-gradient(to right, #6e8efb, #a777e3);
+        color: white;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8%;
+        background: radial-gradient(circle at top right, #f3f4ff, #ffffff);
+        padding-top: 80px;
+      }
+
+      .hero-content {
+        max-width: 600px;
+        animation: fadeInLeft 1s ease-out;
+      }
+
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .hero-content h1 {
+        font-size: 60px;
+        line-height: 1.1;
+        color: #24243e;
+        margin-bottom: 20px;
+      }
+
+      .hero-content h1 span {
+        background: linear-gradient(to right, #6e8efb, #a777e3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 35px;
+        line-height: 1.6;
+      }
+
+      .cta-group {
+        display: flex;
+        gap: 20px;
+      }
+
+      .btn-primary {
+        padding: 15px 35px;
+        background: linear-gradient(to right, #6e8efb, #a777e3);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        box-shadow: 0 10px 20px rgba(110, 142, 251, 0.3);
+        transition: 0.3s;
+      }
+
+      .btn-secondary {
+        padding: 15px 35px;
+        border: 2px solid #6e8efb;
+        color: #6e8efb;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        transition: 0.3s;
+      }
+
+      .btn-primary:hover,
+      .btn-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      /* HERO IMAGE / ILLUSTRATION PLACEHOLDER */
+      .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+        animation: fadeInRight 1s ease-out;
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .image-box {
+        width: 450px;
+        height: 450px;
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Trendy blob shape */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 80px;
+        box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.1);
+        animation: blobAnimate 8s infinite alternate;
+      }
+
+      @keyframes blobAnimate {
+        from {
+          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+        to {
+          border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
+        }
+      }
+
+      /* FEATURES SECTION PREVIEW */
+      .features {
+        padding: 100px 8%;
+        text-align: center;
+      }
+
+      .features h2 {
+        font-size: 35px;
+        margin-bottom: 50px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        padding: 40px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 968px) {
+        .hero {
+          flex-direction: column;
+          text-align: center;
+          height: auto;
+          padding-top: 150px;
+          padding-bottom: 50px;
+        }
+        .hero-content h1 {
+          font-size: 40px;
+        }
+        .cta-group {
+          justify-content: center;
+        }
+        .hero-image {
+          margin-top: 50px;
+          justify-content: center;
+        }
+        .image-box {
+          width: 300px;
+          height: 300px;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>wellcome</h1>
+    {% include "master/messages.html" %}
+    <p>Name: {{user.username}}</p>
+    <p>UserType: {{user.user_types}}</p>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Build Your Future <span>Faster</span></h1>
+        <p>
+          Experience the next generation of management. Simple, stylish, and
+          built for performance. Sign up today and see the difference.
+        </p>
+        <div class="cta-group">
+          <a href="signup.html" class="btn-primary">Get Started Free</a>
+          <a href="login.html" class="btn-secondary">Sign In</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="image-box">🚀</div>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2>Why Choose Us?</h2>
+ 
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <h1>wellcome</h1>
+          <p>{{user.username}}</p>
+          <p>{{user.user_types}}</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Secure Data</h3>
+          <p>Enterprise-grade security to keep your information safe.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Modern Design</h3>
+          <p>Clean and intuitive interfaces designed for your users.</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+{% endblock body %}
+
+{% comment %} {% if user.user_types == 'seeker'%}
+ <h1>wellcome</h1>
+          <p>{{user.username}}</p>
+          <p>{{user.user_types}}</p>
+ {% elif user.user_types == 'recruiter' %}
+
+  <h1>hello</h1>
+          <p>{{user.username}}</p>
+          <p>{{user.user_types}}</p>
+
+          {% endif %} {% endcomment %}

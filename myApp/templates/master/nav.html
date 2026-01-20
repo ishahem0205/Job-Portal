@@ -1,0 +1,23 @@
+<nav class="site-nav-container">
+  <div class="nav-wrapper">
+    <div class="nav-logo">
+      <a href="/">JOB-PORTAL</a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'job' %}">Browse Jobs</a></li>
+      
+      {% if user.user_types == 'recruiter' %}
+      <li><a href="{% url 'addjob' %}" class="nav-btn">Post a Job</a></li>
+      {% endif %}
+    
+      <li><a href="{% url 'logout' %}" class="btn-login">Log Out</a></li>
+      <li>
+        <a href="{% url 'changepassword' %}" class="btn-login"
+          >Change Password</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>

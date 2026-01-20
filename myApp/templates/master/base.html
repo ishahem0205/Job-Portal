@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Namespacing the Navbar to prevent conflicts. 
+           All styles start with .site-nav-container 
+        */
+        .site-nav-container {
+            background-color: #2c3e50;
+            padding: 0 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .site-nav-container .nav-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .site-nav-container .nav-logo a {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .site-nav-container .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 25px;
+        }
+
+        .site-nav-container .nav-links li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .site-nav-container .nav-links li a:hover {
+            color: #3498db;
+        }
+
+        /* Conflict-proof Action Button (e.g., Post a Job) */
+        .site-nav-container .nav-btn {
+            background-color: #3498db;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: background 0.3s ease !important;
+        }
+
+        .site-nav-container .nav-btn:hover {
+            background-color: #2980b9 !important;
+        }
+
+        /* Mobile Responsive Toggle (Visual only for now) */
+        @media (max-width: 768px) {
+            .site-nav-container .nav-links {
+                display: none; /* In a real app, you'd trigger a mobile menu here */
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include "master/nav.html" %}
+    {% block body %}
+    
+    {% endblock body %}
+
+
+
+</body>
+</html>
